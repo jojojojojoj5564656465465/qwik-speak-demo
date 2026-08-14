@@ -22,7 +22,6 @@ import { Title } from "~/components/Title";
 import { AllergiesContextStore } from "~/contexts/allergies-context";
 import { type Item, menu } from "~/data/newmenu";
 import { filterMenuWithAI } from "~/scripts/openIa";
-import Currency from "~/components/currency-converter";
 import {
   type Allergie,
   AllergiesArray,

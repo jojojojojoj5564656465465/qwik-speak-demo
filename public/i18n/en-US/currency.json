@@ -1,0 +1,17 @@
+{
+  "currency": {
+    "title": "Currency converter (COP)",
+    "loading": "Loading exchange rates...",
+    "error_prefix": "Error:",
+    "retry": "Retry",
+    "last_update": "Last update:",
+    "next_update": "Next update:",
+    "amount_label": "Amount:",
+    "from_label": "From:",
+    "to_label": "To:",
+    "result_label": "Result:",
+    "rates_title": "Available exchange rates:",
+    "table_currency": "Currency",
+    "table_rate": "Rate (1 COP)"
+  }
+}

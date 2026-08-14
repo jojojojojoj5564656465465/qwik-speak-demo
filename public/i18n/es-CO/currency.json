@@ -1,0 +1,17 @@
+{
+  "currency": {
+    "title": "Conversor de divisas (COP)",
+    "loading": "Cargando tasas de cambio...",
+    "error_prefix": "Error:",
+    "retry": "Reintentar",
+    "last_update": "Última actualización:",
+    "next_update": "Próxima actualización:",
+    "amount_label": "Monto:",
+    "from_label": "De:",
+    "to_label": "A:",
+    "result_label": "Resultado:",
+    "rates_title": "Tasas de cambio disponibles:",
+    "table_currency": "Divisa",
+    "table_rate": "Tasa (1 COP)"
+  }
+}

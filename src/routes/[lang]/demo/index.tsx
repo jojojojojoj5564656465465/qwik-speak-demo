@@ -3,7 +3,7 @@ import type { DocumentHead } from "@builder.io/qwik-city";
 import { inlineTranslate } from "qwik-speak";
 import Currency from "~/components/currency-converter";
 export default component$(() => {
-  const t = inlineTranslate();
+  const _t = inlineTranslate();
 
   return (
     <div style={{ padding: "2rem" }}>

@@ -1,0 +1,17 @@
+{
+  "currency": {
+    "title": "Convertisseur de devises (COP)",
+    "loading": "Chargement des taux de change...",
+    "error_prefix": "Erreur:",
+    "retry": "Réessayer",
+    "last_update": "Dernière mise à jour:",
+    "next_update": "Prochaine mise à jour:",
+    "amount_label": "Montant:",
+    "from_label": "De:",
+    "to_label": "Vers:",
+    "result_label": "Résultat:",
+    "rates_title": "Taux de change disponibles:",
+    "table_currency": "Devise",
+    "table_rate": "Taux (1 COP)"
+  }
+}
