@@ -20,33 +20,35 @@
     "fmt.check": "biome check .",
     "lint": "biome check .",
     "preview": "qwik build preview && vite preview --open",
+    "laya": "bun ./src/laya.tsx",
     "qwik-speak-extract": "qwik-speak-extract --supportedLangs=fr-FR,en-US,es-CO --assetsPath=public/i18n --autoKeys=true --runtimeAssets=runtime",
     "serve": "wrangler pages dev ./dist --compatibility-flags=nodejs_als",
     "start": "vite --open --mode ssr",
     "qwik": "qwik"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.8",
-    "@builder.io/qwik": "^1.20.0",
-    "@builder.io/qwik-city": "^1.20.0",
-    "@playwright/test": "^1.62.1",
+    "@biomejs/biome": "^2.6.7",
+    "@builder.io/qwik": "^1.20.4",
+    "@builder.io/qwik-city": "^1.20.4",
+    "@openrouter/sdk": "^1.5.103",
+    "@playwright/test": "^1.65.1",
     "@qwik-ui/headless": "^0.7.7",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "20.19.0",
     "@unpic/qwik": "^1.0.0",
-    "playwright": "^1.62.1",
+    "playwright": "^1.65.1",
     "qwik-speak": "^0.24.0",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "5.4.5",
     "typescript-plugin-css-modules": "latest",
-    "undici": "^8.10.0",
+    "undici": "^8.12.4",
     "vite": "7.3.1",
     "vite-tsconfig-paths": "^4.3.2",
     "wrangler": "^3.114.17"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "^1.52.1",
+    "@cloudflare/vite-plugin": "^1.69.1",
     "openai": "^6.49.0",
-    "valibot": "^1.4.2"
+    "valibot": "^1.5.0"
   }
 }

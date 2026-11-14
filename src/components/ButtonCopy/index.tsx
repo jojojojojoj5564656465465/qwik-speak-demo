@@ -106,8 +106,6 @@ desserts[29]{id,nom,description,prix,allergenes}:
 
 `;
 
-
-
 export default component$(() => {
   const isCopied = useSignal(false);
 
@@ -136,10 +134,10 @@ export default component$(() => {
         {isCopied.value
           ? t("button.copied@@Menu dans le presse-papiers")
           : t("button.copy@@Copier le Menu")}
-       
       </button>
       <p class="text-sm text-gray-500">
-        {isCopied.value && t("button.gpt@@Collez le menu dans ChatGPT pour discuter avec l'IA")}
+        {isCopied.value &&
+          t("button.gpt@@Collez le menu dans ChatGPT pour discuter avec l'IA")}
       </p>
     </div>
   );

@@ -1,79 +1,66 @@
-import { component$, type QRL, useSignal, useTask$ } from "@builder.io/qwik";
-// inlineTranslate : alias `t()` à l'intérieur d'une expression JSX, sans la
-// déclarer en variable intermédiaire (alternative à `const t = useTranslate()`).
-// Pratique pour les petits composants ; pour les gros, useTranslate est plus lisible.
+import { component$, type QRL, useSignal } from "@builder.io/qwik";
+import { server$ } from "@builder.io/qwik-city";
 import { inlineTranslate } from "qwik-speak";
+import * as v from "valibot";
 import styles from "./main.module.css";
 
 interface SearchBoxProps {
-  // QRL<(arg)=>void> : un pointeur de fonction SERIALIZABLE (Qwik lazy-load).
-  // Permet de passer onSearch en prop sans charger le code de la fonction
-  // tant que l'utilisateur ne soumet pas le formulaire (Resumability).
   onSearch: QRL<(query: string) => void>;
   isLoading: boolean;
 }
+const _StringSchema = v.pipe(v.string(), v.empty("The string must be empty."));
+const SQL_KEYWORDS = [
+  "SELECT",
+  "FROM",
+  "WHERE",
+  "OFFSET",
+  "INSERT",
+  "UPDATE",
+  "DELETE",
+  "DROP",
+];
 
-/**
- * <SearchBox/> — champ de recherche textuelle avec debounce.
- *
- * Architecture réactive :
- *   user input --> query.value (signal local)
- *      └──── useTask$ (track query) --> 3500ms debounce --> onSearch(query)
- *                                                   ↓
- *                    [lang]/index.tsx.handleSearch --> lastQuery.value
- *                                                   ↓
- *                    useResource$ (track lastQuery) --> serverIa() + filtre
- *
- * Pourquoi useTask$ plutôt qu'un useEffect-like ?
- * useTask$ est le mécanisme Qwik pour les effets SYNCHRONES avec tracking
- * explicite. Le `cleanup` sert à annuler le setTimeout précédent à chaque
- * frappe (anti-rebond), exactement comme useEffect cleanup en React.
- */
+const SearchBoxInputSchema = v.pipe(
+  v.string(),
+  v.trim(),
+  v.minLength(3, "search.query.tooShort@@La requête est trop courte"),
+  v.maxLength(250, "search.query.tooLong@@La requête est trop longue"),
+  v.check((value) => {
+    const upper = value.toUpperCase();
+    const tokens = upper.split(/[^a-zA-Z0-9_À-ÖØ-öø-ÿ]+/);
+    return !SQL_KEYWORDS.some((kw) => tokens.includes(kw));
+  }, "search.query.invalid@@Caractères ou mots non autorisés"),
+);
+
+const searchBoxParser = v.safeParser(SearchBoxInputSchema);
+
+const InputValidation = server$((query: string): string => {
+  const result = searchBoxParser(query);
+  if (!result.success) {
+    throw new Error(result.issues[0].message);
+  }
+  return result.output;
+});
+
 export default component$<SearchBoxProps>(({ onSearch, isLoading }) => {
   const t = inlineTranslate();
-  // Signal local de la valeur tapée. Réactif : re-render du input à chaque frappe.
   const query = useSignal("");
-
-  // useTask$ : réagit à `query` avec tracking automatique.
-  // Pattern : debounce → on n'appelle onSearch QUE quand l'utilisateur
-  // arrête de taper pendant 3500 ms (anticipation de la latence NVIDIA API).
-  // CORRECTION : le commentaire original disait "500ms" alors que le délai
-  // réel est de 3500 ms. Misen à jour ici pour cohérence.
-  useTask$(({ track, cleanup }) => {
-    // track() déclare la dépendance : useTask$ re-tourne uniquement quand
-    // query.value change. Ne PAS oublier le track ou la tâche ne se relance jamais.
-    const value = track(() => query.value);
-
-    // Cas premiere : barre vidée → on réinitialise immédiatement (menu complet).
-    // Pas de debounce dans ce cas pour un ressenti plus réactif.
-    if (value.trim() === "") {
-      onSearch("");
-      return;
-    }
-
-    // Délai anti-rebond de 3500 ms avant d'appeler le endpoint IA.
-    // Chaque frappe annule le précédent timeout via cleanup.
-    // NOTE : 3500 ms est élevé (typo corrigée dans le commentaire ci-dessus).
-    // Si jamais vous souhaitez le passer à 500 ms comme le commentaire original
-    // le laissait entendre, remplacez par 500.
-    const id = setTimeout(() => {
-      onSearch(value.trim());
-    }, 3500);
-
-    // cleanup() est appelé AVANT la prochaine exécution de useTask$ et au unmount.
-    // Sans clearTimeout, plusieurs requêtes s'empileraient et onSearch se
-    // déclencherait plusieurs fois après la dernière frappe.
-    cleanup(() => clearTimeout(id));
-  });
+  const error = useSignal("");
 
   return (
     <form
-      // preventdefault:submit bloque la navigationбраузера vers ?query=...
-      // onSubmit$ : alternative pour soumettre sans attendre le debounce
-      // (utile pour l'utilisateur pressé → Entrée immédiate).
       preventdefault:submit
-      onSubmit$={() => {
-        onSearch(query.value.trim());
+      onSubmit$={async () => {
+        // Guard : empêche une nouvelle soumission pendant le chargement
+        if (isLoading) return;
+
+        try {
+          const validated = await InputValidation(query.value);
+          error.value = "";
+          onSearch(validated);
+        } catch (err: unknown) {
+          error.value = err instanceof Error ? err.message : String(err);
+        }
       }}
       class={styles.searchForm}
     >
@@ -81,23 +68,19 @@ export default component$<SearchBoxProps>(({ onSearch, isLoading }) => {
         <input
           type="text"
           value={query.value}
-          // onInput$ met à jour le signal. Cast `as HTMLInputElement`
-          // nécessaire car e.target est génériquement EventTarget.
           onInput$={(e) => {
             query.value = (e.target as HTMLInputElement).value;
+            // Réinitialise l'erreur dès que l'utilisateur modifie le champ
+            if (error.value) error.value = "";
           }}
-          // t("search.placeholder@@<fallback>") : qwik-speak syntax.
-          // `@@` sépare la clé i18n de sa valeur par défaut (fallback).
-          // Au runtime, qwik-speak cherche "search.placeholder" dans
-          // public/i18n/<lang>/search.json ; si absent, utilise "Décrivez..."
           placeholder={t("search.placeholder@@Décrivez vos envies...")}
           class={styles.searchInput}
           disabled={isLoading}
+          aria-invalid={error.value ? "true" : "false"}
+          aria-describedby={error.value ? "search-error" : undefined}
         />
         <button
           type="submit"
-          // Désactivé pendant le chargement IA et si l'input est vide.
-          // `!query.value.trim()` est important pour ne pas soumettre "   ".
           disabled={isLoading || !query.value.trim()}
           class={styles.searchButton}
         >
@@ -106,6 +89,12 @@ export default component$<SearchBoxProps>(({ onSearch, isLoading }) => {
             : t("search.submit@@Trouver mon plat")}
         </button>
       </div>
+
+      {error.value && (
+        <p id="search-error" class={styles.errorText} role="alert">
+          {error.value}
+        </p>
+      )}
     </form>
   );
 });

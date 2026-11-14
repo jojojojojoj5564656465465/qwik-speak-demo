@@ -62,6 +62,7 @@ export default component$(() => {
     }
   });
 
+  // biome-ignore lint/correctness/useQwikValidLexicalScope: <impossible to fix>
   const convertCurrency = (
     rates: Record<string, number>,
     amount: Amount,
@@ -71,10 +72,6 @@ export default component$(() => {
     if (!rates) return 0;
     if (from === to) return amount;
 
-    // `rates` exprime la valeur de 1 COP dans chaque devise cible
-    // (base COP). Pour convertir `from` -> `to`, on passe par le COP :
-    //   amountInCOP = from === "COP" ? amount : amount / rates[from]
-    //   result       = to   === "COP" ? amountInCOP : amountInCOP * rates[to]
     const amountInCOP = from === "COP" ? amount : amount / rates[from];
 
     return to === "COP" ? amountInCOP : amountInCOP * rates[to];
@@ -117,17 +114,6 @@ export default component$(() => {
 
           return (
             <div class="converter-form">
-              <div class="rates-info">
-                <p>
-                  {t("currency.last_update@@Dernière mise à jour:")}{" "}
-                  {data.time_last_update_utc}
-                </p>
-                <p>
-                  {t("currency.next_update@@Prochaine mise à jour:")}{" "}
-                  {data.time_next_update_utc}
-                </p>
-              </div>
-
               {validationError.value && (
                 <div class="error">{validationError.value}</div>
               )}

@@ -7,7 +7,7 @@ export default component$(() => {
 
   return (
     <div style={{ padding: "2rem" }}>
-    <Currency />
+      <Currency />
     </div>
   );
 });

@@ -1,8 +1,8 @@
 import { $, component$, useComputed$, useContext } from "@builder.io/qwik";
 import { inlineTranslate, type Translation } from "qwik-speak";
+import * as v from "valibot";
 import { AllergiesContextStore } from "~/contexts/allergies-context";
 import { $$Allergie, type Allergie } from "~/types/allergies";
-import * as v from "valibot";
 
 type Props = {
   label: Allergie;

@@ -21,7 +21,10 @@ import SearchBox from "~/components/SearchBox";
 import { Title } from "~/components/Title";
 import { AllergiesContextStore } from "~/contexts/allergies-context";
 import { type Item, menu } from "~/data/newmenu";
-import { filterMenuWithAI } from "~/scripts/openIa";
+// LLM de décision : chaque plat est évalué comme une question vrai/faux
+// probabiliste (API Decisions d'OpenRouter), plus fiable qu'une sortie
+// "liste d'IDs" générée par un chat completion classique.
+import { filterMenuWithAI } from "~/laya";
 import {
   type Allergie,
   AllergiesArray,
@@ -45,15 +48,13 @@ const serverIa = server$(async function (
   this: RequestEventBase,
   prompt: string,
 ) {
-  const apiKey = this.env.get("NVIDIA_API_KEY");
-  const baseURL =
-    this.env.get("NVIDIA_BASE_URL") ?? "https://integrate.api.nvidia.com/v1";
+  const apiKey = this.env.get("OPENROUTER_API_KEY");
   if (!apiKey) {
-    console.error("NVIDIA_API_KEY manquante dans l'environnement serveur");
+    console.error("OPENROUTER_API_KEY manquante dans l'environnement serveur");
     return [];
   }
 
-  const responseIa:string[] = await filterMenuWithAI(prompt, apiKey, baseURL);
+  const responseIa: string[] = await filterMenuWithAI(prompt, apiKey);
 
   return flatMenu.filter((item) => responseIa.includes(item.id.toString()));
 });
@@ -99,7 +100,7 @@ export default component$(() => {
       results = flatMenu;
     } else {
       try {
-        // Recherche sémantique via l'IA NVIDIA côté serveur.
+        // Filtrage via le LLM de décision OpenRouter (API Decisions), côté serveur.
         results = await serverIa(query);
       } catch (error) {
         console.error("Erreur lors du filtrage IA:", error);
@@ -163,7 +164,7 @@ export default component$(() => {
           </strong>
         </p>
       )}
-     
+
       <Resource
         value={menuResource}
         onPending={() => (
@@ -194,9 +195,9 @@ export default component$(() => {
             Object.entries(allergiesContext) as Array<
               [Allergie, { active: boolean }]
             >
-          )
-            .filter(([, entry]) => entry.active)
-            .map(([key]) => key);
+            )
+              .filter(([, entry]) => entry.active)
+              .map(([key]) => key);
           return (
             <>
               {filteredMenu
