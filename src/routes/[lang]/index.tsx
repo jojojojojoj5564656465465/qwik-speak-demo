@@ -64,14 +64,10 @@ function filterByAllergies(
   activeAllergies: readonly Allergie[],
 ): Item[] {
   if (activeAllergies.length === 0) return items;
-
-  // Logique AND : ne garder que les plats contenant TOUS les allergènes actifs.
-  // Un plat sans allergenes (undefined) ne passe jamais le filtre quand des
-  // allergènes sont sélectionnés.
-  return items.filter((item) => {
-    const itemAllergenes = item.allergenes ?? [];
-    return activeAllergies.every((a) => itemAllergenes.includes(a));
-  });
+  // EXCLUSION : on cache tout plat contenant AU MOINS UN allergène actif.
+  return items.filter(
+    (item) => !(item.allergenes ?? []).some((a) => activeAllergies.includes(a)),
+  );
 }
 
 export default component$(() => {
@@ -195,9 +191,9 @@ export default component$(() => {
             Object.entries(allergiesContext) as Array<
               [Allergie, { active: boolean }]
             >
-            )
-              .filter(([, entry]) => entry.active)
-              .map(([key]) => key);
+          )
+            .filter(([, entry]) => entry.active)
+            .map(([key]) => key);
           return (
             <>
               {filteredMenu

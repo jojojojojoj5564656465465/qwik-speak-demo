@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -38,6 +38,9 @@
   },
   "linter": {
     "enabled": true,
+    "domains": {
+      "qwik": "none"
+    },
     "rules": {
       "preset": "recommended",
       "correctness": {
@@ -54,8 +57,11 @@
   },
   "overrides": [
     {
-      "includes": ["*.ts", "*.tsx"],
+      "includes": ["**/*.tsx"],
       "linter": {
+        "domains": {
+          "qwik": "recommended"
+        },
         "rules": {
           "correctness": {
             "noQwikUseVisibleTask": "off"

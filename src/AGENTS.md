@@ -28,13 +28,13 @@ src/
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Modify SSR output | `entry.ssr.tsx` | Change `containerAttributes.lang` or `extractBase()` |
-| Update root providers | `root.tsx` | Add new contexts or i18n config changes |
-| Change i18n setup | `speak-config.ts` + `speak-functions.ts` | Add locales, assets, or change loader |
-| Add global state | `contexts/allergies-context.tsx` | Use `createContextId` pattern |
-| Route middleware | `routes/plugin.ts` | Runs before every request — locale resolution |
+| Task                  | Location                                 | Notes                                                |
+| --------------------- | ---------------------------------------- | ---------------------------------------------------- |
+| Modify SSR output     | `entry.ssr.tsx`                          | Change `containerAttributes.lang` or `extractBase()` |
+| Update root providers | `root.tsx`                               | Add new contexts or i18n config changes              |
+| Change i18n setup     | `speak-config.ts` + `speak-functions.ts` | Add locales, assets, or change loader                |
+| Add global state      | `contexts/allergies-context.tsx`         | Use `createContextId` pattern                        |
+| Route middleware      | `routes/plugin.ts`                       | Runs before every request — locale resolution        |
 
 ## CONVENTIONS
 

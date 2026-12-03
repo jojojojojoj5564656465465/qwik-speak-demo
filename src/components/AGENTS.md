@@ -22,12 +22,12 @@ components/
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add component | `components/NewComponent/` | `index.tsx` + optional `.module.css` |
-| Modify navigation | `language-selector/index.tsx` | Uses `localizePath()` from qwik-speak |
-| Update `<head>` | `router-head/router-head.tsx` | Modifies `DocumentHead` via Qwik City |
-| Fix price format bug | `FoodItem/index.tsx:55` | Hardcoded `"es-CO"` — should use active locale |
+| Task                 | Location                      | Notes                                          |
+| -------------------- | ----------------------------- | ---------------------------------------------- |
+| Add component        | `components/NewComponent/`    | `index.tsx` + optional `.module.css`           |
+| Modify navigation    | `language-selector/index.tsx` | Uses `localizePath()` from qwik-speak          |
+| Update `<head>`      | `router-head/router-head.tsx` | Modifies `DocumentHead` via Qwik City          |
+| Fix price format bug | `FoodItem/index.tsx:55`       | Hardcoded `"es-CO"` — should use active locale |
 
 ## CONVENTIONS
 

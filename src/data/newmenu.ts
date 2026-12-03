@@ -87,15 +87,16 @@ export const menu = {
       src: "/nems-porc.jpg",
     },
 
-    // --- Avec lactose ---
+    // --- Avec gluten et lactose ---
     {
       id: "8",
       nom: "Salade de chèvre chaud",
       description: "Salade verte, toast de chèvre, miel, noix",
       prix: 12.5,
-      allergenes: ["lactose"],
+      allergenes: ["lactose", "gluten", "fruits-a-coque"],
       src: "/salade-chevre.jpg",
     },
+
     {
       id: "9",
       nom: "Velouté de potiron",
@@ -109,7 +110,7 @@ export const menu = {
       nom: "Tartare de saumon à la crème",
       description: "Saumon frais, crème fraîche, ciboulette",
       prix: 14.0,
-      allergenes: ["lactose"],
+      allergenes: ["lactose", "poisson"],
       src: "/tartare-saumon.jpg",
     },
 
@@ -127,7 +128,7 @@ export const menu = {
       nom: "Bouchées de crevettes sauce arachide",
       description: "Crevettes croustillantes, sauce satay",
       prix: 12.0,
-      allergenes: ["arachide"],
+      allergenes: ["arachide", "crustaces"],
       src: "/bouchees-crevettes.jpg",
     },
 
@@ -137,15 +138,16 @@ export const menu = {
       nom: "Salade aux noix et roquefort",
       description: "Salade, noix, roquefort, vinaigrette au miel",
       prix: 11.5,
-      allergenes: ["fruits-a-coque"],
+      allergenes: ["fruits-a-coque", "lactose"],
       src: "/salade-noix-roquefort.jpg",
     },
+
     {
       id: "14",
       nom: "Tartine avocat et amandes",
       description: "Pain complet, avocat, effiloché d'amandes",
       prix: 10.5,
-      allergenes: ["fruits-a-coque"],
+      allergenes: ["fruits-a-coque", "gluten"],
       src: "/tartine-avocat-amandes.jpg",
     },
 
@@ -199,7 +201,7 @@ export const menu = {
       nom: "Soupe de crustacés",
       description: "Bisque de crevettes, crustacés variés, croûtons",
       prix: 14.0,
-      allergenes: ["crustaces"],
+      allergenes: ["crustaces", "gluten"],
       src: "/soupe-crustaces.jpg",
     },
 
@@ -217,7 +219,7 @@ export const menu = {
       nom: "Blinis au saumon fumé",
       description: "Blinis, saumon fumé, crème moutardée",
       prix: 12.0,
-      allergenes: ["moutarde"],
+      allergenes: ["moutarde", "gluten", "lactose", "poisson"],
       src: "/blinis-saumon.jpg",
     },
 
@@ -253,7 +255,7 @@ export const menu = {
       nom: "Vinaigre balsamique vieilli",
       description: "Assortiment de pains et vinaigre balsamique",
       prix: 6.0,
-      allergenes: ["sulfites"],
+      allergenes: ["sulfites", "gluten"],
       src: "/vinaigre-balsamique.jpg",
     },
 
@@ -313,8 +315,10 @@ export const menu = {
       nom: "Filet de bar en croûte de sel",
       description: "Filet de bar, gros sel, légumes grillés",
       prix: 28.0,
+      allergenes: ["poisson"],
       src: "/filet-bar-sel.jpg",
     },
+
     {
       id: "34",
       nom: "Riz sauté aux légumes",
@@ -327,6 +331,7 @@ export const menu = {
       nom: "Gratin de courgettes au parmesan",
       description: "Courgettes, parmesan, chapelure",
       prix: 16.0,
+      allergenes: ["lactose", "gluten"],
       src: "/gratin-courgettes.jpg",
     },
 
@@ -336,23 +341,25 @@ export const menu = {
       nom: "Pâtes carbonara",
       description: "Spaghetti, lardons, crème, parmesan",
       prix: 17.0,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/pates-carbonara.jpg",
     },
+
     {
       id: "37",
       nom: "Burger maison",
       description: "Pain brioché, steak, cheddar, salade, tomate",
       prix: 19.0,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/burger-maison.jpg",
     },
+
     {
       id: "38",
       nom: "Pizza margherita",
       description: "Sauce tomate, mozzarella, basilic",
       prix: 15.0,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/pizza-margherita.jpg",
     },
 
@@ -414,7 +421,7 @@ export const menu = {
       nom: "Saumon en croûte de pistaches",
       description: "Filet de saumon, pistaches, épinards",
       prix: 27.0,
-      allergenes: ["fruits-a-coque"],
+      allergenes: ["fruits-a-coque", "poisson"],
       src: "/saumon-pistaches.jpg",
     },
 
@@ -442,15 +449,16 @@ export const menu = {
       nom: "Filet de saumon grillé",
       description: "Saumon atlantique, beurre citronné, asperges",
       prix: 26.0,
-      allergenes: ["poisson"],
+      allergenes: ["poisson", "lactose"],
       src: "/filet-saumon-grille.jpg",
     },
+
     {
       id: "49",
       nom: "Lotte au beurre blanc",
       description: "Queue de lotte, beurre blanc, riz pilaf",
       prix: 29.0,
-      allergenes: ["poisson"],
+      allergenes: ["poisson", "lactose"],
       src: "/lotte-beurre-blanc.jpg",
     },
 
@@ -468,7 +476,7 @@ export const menu = {
       nom: "Homard grillé",
       description: "Homard breton, beurre à l'ail, pommes sautées",
       prix: 45.0,
-      allergenes: ["crustaces"],
+      allergenes: ["crustaces", "lactose"],
       src: "/homard-grille.jpg",
     },
 
@@ -504,7 +512,7 @@ export const menu = {
       nom: "Buddha bowl au sésame",
       description: "Quinoa, légumes, tofu, graines de sésame",
       prix: 17.0,
-      allergenes: ["sesame"],
+      allergenes: ["sesame", "soja"],
       src: "/buddha-bowl-sesame.jpg",
     },
 
@@ -613,23 +621,25 @@ export const menu = {
       nom: "Fondant au chocolat",
       description: "Cœur coulant au chocolat noir, glace vanille",
       prix: 8.5,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/fondant-chocolat.jpg",
     },
+
     {
       id: "69",
       nom: "Tarte tatin",
       description: "Tarte aux pommes caramélisées, crème fraîche",
       prix: 7.5,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/tarte-tatin.jpg",
     },
+
     {
       id: "70",
       nom: "Crème brûlée",
       description: "Crème vanille, caramel croustillant",
       prix: 7.0,
-      allergenes: ["gluten"],
+      allergenes: ["gluten", "lactose"],
       src: "/creme-brulee.jpg",
     },
 
@@ -647,9 +657,10 @@ export const menu = {
       nom: "Tiramisu classique",
       description: "Mascarpone, café, cacao, biscuits",
       prix: 9.0,
-      allergenes: ["lactose"],
+      allergenes: ["lactose", "gluten"],
       src: "/tiramisu.jpg",
     },
+
     {
       id: "73",
       nom: "Panna cotta",
@@ -665,9 +676,10 @@ export const menu = {
       nom: "Glace à la cacahuète",
       description: "Glace artisanale à la cacahuète grillée",
       prix: 6.5,
-      allergenes: ["arachide"],
+      allergenes: ["arachide", "lactose"],
       src: "/glace-cacahuete.jpg",
     },
+
     {
       id: "75",
       nom: "Brownie aux cacahuètes",
@@ -683,17 +695,19 @@ export const menu = {
       nom: "Tarte aux noix de pécan",
       description: "Noix de pécan caramélisées, pâte sablée",
       prix: 8.5,
-      allergenes: ["fruits-a-coque"],
+      allergenes: ["fruits-a-coque", "gluten"],
       src: "/tarte-noix-pecan.jpg",
     },
+
     {
       id: "77",
       nom: "Parfait aux amandes",
       description: "Amandes grillées, miel, yaourt",
       prix: 7.0,
-      allergenes: ["fruits-a-coque"],
+      allergenes: ["fruits-a-coque", "lactose"],
       src: "/parfait-amandes.jpg",
     },
+
     {
       id: "78",
       nom: "Gâteau aux noisettes",
@@ -747,7 +761,7 @@ export const menu = {
       nom: "Pain d'épices à la moutarde",
       description: "Pain d'épices, moutarde douce, miel",
       prix: 6.5,
-      allergenes: ["moutarde"],
+      allergenes: ["moutarde", "gluten"],
       src: "/pain-epices-moutarde.jpg",
     },
 
@@ -757,9 +771,10 @@ export const menu = {
       nom: "Halva au sésame",
       description: "Pâte de sésame, miel, pistaches",
       prix: 7.0,
-      allergenes: ["sesame"],
+      allergenes: ["sesame", "fruits-a-coque"],
       src: "/halva-sesame.jpg",
     },
+
     {
       id: "85",
       nom: "Cookie au sésame",
@@ -783,7 +798,7 @@ export const menu = {
       nom: "Gâteau aux fruits confits",
       description: "Fruits confits, rhum, pâte sablée",
       prix: 8.0,
-      allergenes: ["sulfites"],
+      allergenes: ["sulfites", "gluten"],
       src: "/gateau-fruits-confits.jpg",
     },
 

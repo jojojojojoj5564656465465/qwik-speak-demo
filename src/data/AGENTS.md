@@ -18,11 +18,11 @@ data/
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add/menu item | `data/newmenu.ts` | Add to `entrees`, `plats`, or `desserts` array |
-| Update AI prompt | `scripts/openIa.ts` | `MENU_SYSTEM_PROMPT` string (line 21) |
-| View raw data | `data/food.txt` | Original unstructured menu text |
+| Task             | Location            | Notes                                          |
+| ---------------- | ------------------- | ---------------------------------------------- |
+| Add/menu item    | `data/newmenu.ts`   | Add to `entrees`, `plats`, or `desserts` array |
+| Update AI prompt | `scripts/openIa.ts` | `MENU_SYSTEM_PROMPT` string (line 21)          |
+| View raw data    | `data/food.txt`     | Original unstructured menu text                |
 
 ## CONVENTIONS
 

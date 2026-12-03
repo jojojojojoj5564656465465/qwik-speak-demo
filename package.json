@@ -8,6 +8,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "bun test",
+    "test:unit": "bun test src/",
+    "test:unit:watch": "bun test --watch src/",
+    "test:unit:coverage": "bun test --coverage src/",
     "build": "qwik build",
     "build.client": "vite build",
     "build.preview": "vite build --ssr src/entry.preview.tsx",
@@ -27,13 +31,14 @@
     "qwik": "qwik"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.7",
+    "@biomejs/biome": "^2.6.9",
     "@builder.io/qwik": "^1.20.4",
     "@builder.io/qwik-city": "^1.20.4",
-    "@openrouter/sdk": "^1.5.103",
+    "@openrouter/sdk": "^1.5.142",
     "@playwright/test": "^1.65.1",
-    "@qwik-ui/headless": "^0.7.7",
+    "@qwik-ui/headless": "^0.7.8",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.4.5",
     "@types/node": "20.19.0",
     "@unpic/qwik": "^1.0.0",
     "playwright": "^1.65.1",
@@ -41,13 +46,14 @@
     "tailwindcss": "^4.3.5",
     "typescript": "5.4.5",
     "typescript-plugin-css-modules": "latest",
-    "undici": "^8.12.4",
+    "undici": "^8.13.1",
     "vite": "7.3.1",
     "vite-tsconfig-paths": "^4.3.2",
     "wrangler": "^3.114.17"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "^1.69.1",
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "cf": "^1.0.0-rc.6",
     "openai": "^6.49.0",
     "valibot": "^1.5.0"
   }

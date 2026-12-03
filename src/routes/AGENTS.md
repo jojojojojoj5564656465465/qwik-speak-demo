@@ -21,12 +21,12 @@ routes/
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add new page | `routes/[lang]/new-page/index.tsx` | Auto-discovered by Qwik City |
-| Change layout | `routes/[lang]/layout.tsx` | Affects ALL pages under `[lang]/` |
-| Modify locale resolution | `routes/plugin.ts` | Runs before any page renders |
-| Add route validation | `layout.tsx` onRequest handler | Redirect invalid locales to default |
+| Task                     | Location                           | Notes                               |
+| ------------------------ | ---------------------------------- | ----------------------------------- |
+| Add new page             | `routes/[lang]/new-page/index.tsx` | Auto-discovered by Qwik City        |
+| Change layout            | `routes/[lang]/layout.tsx`         | Affects ALL pages under `[lang]/`   |
+| Modify locale resolution | `routes/plugin.ts`                 | Runs before any page renders        |
+| Add route validation     | `layout.tsx` onRequest handler     | Redirect invalid locales to default |
 
 ## CONVENTIONS
 

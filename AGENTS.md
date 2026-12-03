@@ -1,94 +1,98 @@
-# PROJECT KNOWLEDGE BASE
+# BASE DE CONNAISSANCES PROJET
 
-**Generated:** 2026-08-02
-**Commit:** f7d839c
-**Branch:** main
+**Généré :** 2026-08-02
+**Commit :** f7d839c
+**Branche :** main
 
-## OVERVIEW
+## MODÈLE DE DÉCISION
 
-Qwik City SSR restaurant menu app with **i18n (fr-FR/en-US/es-CO)**, **allergen filtering**, and **NVIDIA AI semantic search**. Deployed on Cloudflare Pages.
+Ce projet utilise un modèle de décision pour guider les choix d'architecture, d'implémentation et de déploiement. Toute modification majeure doit s'appuyer sur ce modèle : évaluer l'impact sur l'i18n, le SSR, l'allergen filtering, la recherche sémantique NVIDIA et le déploiement Cloudflare Pages avant d'agir.
+
+## APERÇU
+
+Application de menu de restaurant SSR Qwik City avec **i18n (fr-FR/en-US/es-CO)**, **filtrage des allergènes** et **recherche sémantique IA NVIDIA**. Déployée sur Cloudflare Pages.
 
 ## STRUCTURE
 
 ```
 speek/
 ├── src/
-│   ├── entry.ssr.tsx       # SSR entry + locale-scoped chunk base
-│   ├── root.tsx            # Root: qwik-speak init + AllergiesContext
-│   ├── speak-config.ts     # i18n config (locales, assets)
-│   ├── speak-functions.ts  # Translation loader (server$ + import.meta.glob)
-│   ├── global.css          # Tailwind v4 import only
-│   ├── routes/             # File-based routing ([lang] prefix)
-│   │   ├── plugin.ts       # Locale resolution middleware (request handler)
-│   │   └── [lang]/         # Dynamic locale route segment
-│   │       ├── layout.tsx  # Nav + CheckBox wrapper (shared across pages)
-│   │       ├── index.tsx   # Menu search + AI filtering (main page)
-│   │       └── about/      # Static about page
-│   ├── components/         # Reusable UI (see src/components/AGENTS.md)
-│   ├── contexts/           # Global state (see src/contexts/)
-│   ├── data/               # Menu data + static JSON (see src/data/)
-│   ├── types/              # Shared TypeScript types (see src/types/)
-│   └── scripts/            # AI integration (see src/scripts/)
-├── public/i18n/<lang>/     # Translations: app, home, about, menu, allergies, checkbox, search, lang, runtime
-├── adapters/cloudflare-pages/vite.config.ts  # Cloudflare adapter build config
-├── vite.config.ts          # Base Vite config (qwikCity, qwikSpeakInline, Tailwind)
-├── tsconfig.json           # ~/* alias → ./src/*, CSS modules plugin
-└── package.json            # bun workspace, wrangler deploy
+│   ├── entry.ssr.tsx       # Entrée SSR + base de chunk scoped par locale
+│   ├── root.tsx            # Racine : init qwik-speak + AllergiesContext
+│   ├── speak-config.ts     # Config i18n (locales, assets)
+│   ├── speak-functions.ts  # Chargeur de traductions (server$ + import.meta.glob)
+│   ├── global.css          # Import Tailwind v4 uniquement
+│   ├── routes/             # Routage fichier ([lang] préfixe)
+│   │   ├── plugin.ts       # Middleware résolution locale (request handler)
+│   │   └── [lang]/         # Segment de route dynamique locale
+│   │       ├── layout.tsx  # Nav + CheckBox wrapper (partagé entre pages)
+│   │       ├── index.tsx   # Recherche menu + filtrage IA (page principale)
+│   │       └── about/      # Page à propos statique
+│   ├── components/         # UI réutilisable (voir src/components/AGENTS.md)
+│   ├── contexts/           # État global (voir src/contexts/)
+│   ├── data/               # Données menu + JSON statique (voir src/data/)
+│   ├── types/              # Types TypeScript partagés (voir src/types/)
+│   └── scripts/            # Intégration IA (voir src/scripts/)
+├── public/i18n/<lang>/     # Traductions: app, home, about, menu, allergies, checkbox, search, lang, runtime
+├── adapters/cloudflare-pages/vite.config.ts  # Config build adaptateur Cloudflare
+├── vite.config.ts          # Config Vite de base (qwikCity, qwikSpeakInline, Tailwind)
+├── tsconfig.json           # Alias ~/* → ./src/*, plugin modules CSS
+└── package.json            # workspace bun, déploiement wrangler
 ```
 
-## WHERE TO LOOK
+## OÙ CHERCHER
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add locale | `src/speak-config.ts` + `public/i18n/<lang>/` | Must add to both or i18n breaks |
-| Modify SSR/chunks | `src/entry.ssr.tsx` | Update `extractBase()` if chunk path changes |
-| Route middleware | `src/routes/plugin.ts` | Locale resolution before any component renders |
-| AI search tuning | `src/scripts/openIa.ts` | System prompt + model config (poolside/laguna-xs-2.1) |
-| Deploy config | `adapters/cloudflare-pages/vite.config.ts` | Extends base vite config with Cloudflare adapter |
-| Extract i18n keys | `bun qwik-speak-extract` | Writes to `public/i18n/<lang>/` |
+| Tâche              | Emplacement                                       | Notes                                                 |
+| ------------------ | ------------------------------------------------- | ----------------------------------------------------- |
+| Ajouter une locale | `src/speak-config.ts` + `public/i18n/<lang>/`     | Doit être ajouté aux deux sinon l'i18n casse          |
+| Modifier SSR/chunks| `src/entry.ssr.tsx`                               | Mettre à jour `extractBase()` si le chemin chunk change|
+| Middleware route   | `src/routes/plugin.ts`                            | Résolution locale avant rendu de composant            |
+| Réglage recherche IA| `src/scripts/openIa.ts`                          | Prompt système + config modèle (poolside/laguna-xs-2.1)|
+| Config déploiement | `adapters/cloudflare-pages/vite.config.ts`        | Étend la config Vite base avec adaptateur Cloudflare  |
+| Extraire clés i18n | `bun qwik-speak-extract`                          | Écrit dans `public/i18n/<lang>/`                      |
 
 ## CONVENTIONS
 
-- **i18n keys**: `t("namespace.key@@fallback")` — fallback after `@@` used if key missing.
-- **Path alias**: `~/*` maps to `./src/*` (tsconfig `paths`). Always use `~` not relative paths.
-- **Locale scoping**: Production builds isolate chunks per locale at `/build/<lang>/`. Dev uses `/build/`.
-- **Qwik reactivity**: `useSignal` for local state, `useStore` for complex objects, `useContextProvider` for cross-component sharing.
-- **server$**: Wraps server-only code (API calls, env vars). Never imported into client bundles.
-- **Currency**: `useFormatNumber()` from qwik-speak handles locale-aware formatting. Do NOT hardcode currency symbols.
-- **CSS**: Use CSS Modules (`.module.css`) with `styles` import. Tailwind utility classes also available globally.
+- **Clés i18n** : `t("namespace.key@@fallback")` — le fallback après `@@` utilisé si la clé manque.
+- **Alias chemin** : `~/*` mappe vers `./src/*` (tsconfig `paths`). Toujours utiliser `~` pas des chemins relatifs.
+- **Scopage locale** : Les builds prod isolent les chunks par locale à `/build/<lang>/`. Dev utilise `/build/`.
+- **Réactivité Qwik** : `useSignal` pour état local, `useStore` pour objets complexes, `useContextProvider` pour partage cross-composant.
+- **server$** : Enveloppe le code serveur uniquement (appels API, variables d'env). Jamais importé dans les bundles client.
+- **Devise** : `useFormatNumber()` de qwik-speak gère le formatage devise conscient de la locale. Ne PAS coder en dur les symboles de devise.
+- **CSS** : Utiliser CSS Modules (`.module.css`) avec import `styles`. Classes utilitaires Tailwind aussi disponibles globalement.
 
-## ANTI-PATTERNS (THIS PROJECT)
+## ANTI-PATTERNS (CE PROJET)
 
-- **DO NOT** remove `<html lang="...">` from `entry.ssr.tsx` — required for i18n + a11y + SEO.
-- **DO NOT** call `console.log` in production code — Vite strips it in build; use server-side logging instead.
-- **DO NOT** modify `entry.ssr.tsx` without checking `vite.config.ts` base config alignment.
-- **DO NOT** add locales to `public/i18n/` without also adding to `src/speak-config.ts` `supportedLocales` array.
-- **DO NOT** use client-side state for allergen filters — must use `AllergiesContext` from root.
-- **DO NOT** remove `export default` from components — Qwik requires it for route/component discovery.
+- **NE PAS** supprimer `<html lang="...">` de `entry.ssr.tsx` — requis pour i18n + a11y + SEO.
+- **NE PAS** appeler `console.log` en code production — Vite le retire au build ; utiliser la journalisation serveur à la place.
+- **NE PAS** modifier `entry.ssr.tsx` sans vérifier l'alignement avec la config base `vite.config.ts`.
+- **NE PAS** ajouter des locales à `public/i18n/` sans les ajouter aussi au tableau `supportedLocales` de `src/speak-config.ts`.
+- **NE PAS** utiliser l'état client pour les filtres allergènes — doit utiliser `AllergiesContext` depuis la racine.
+- **NE PAS** supprimer `export default` des composants — Qwik l'exige pour la découverte des routes/composants.
 
-## UNIQUE STYLES
+## STYLES UNIQUES
 
-- **Resumability**: State serialized to HTML, no hydration overhead. Components are lazy-loaded on interaction.
-- **AI Search Pattern**: `useResource$` tracks `lastQuery` signal → triggers `serverIa()` (server$ wrapped) → combines with allergen filter (AND logic).
-- **Locale-Scoped Builds**: Each locale gets isolated JS bundles (`/build/fr-FR/`, `/build/en-US/`, `/build/es-CO/`) — translation assets included per-bundle.
-- **Allergen Filter**: AND logic — dishes must contain ALL selected allergens to pass filter (opposite of typical "exclude" semantics).
+- **Resumability** : État sérialisé dans le HTML, pas de surcoût d'hydratation. Les composants se chargent paresseusement à l'interaction.
+- **Pattern recherche IA** : `useResource$` suit le signal `lastQuery` → déclenche `serverIa()` (enveloppé dans `server$`) → combine avec le filtre allergène (logique ET).
+- **Builds scoped locale** : Chaque locale reçoit des bundles JS isolés (`/build/fr-FR/`, `/build/en-US/`, `/build/es-CO/`) — assets de traduction inclus par bundle.
+- **Filtre allergène** : Logique ET — les plats doivent contenir TOUS les allergènes sélectionnés pour passer le filtre (contrairement à la sémantique "exclure" typique).
 
-## COMMANDS
+## COMMANDES
 
 ```bash
-bun dev                    # SSR dev server (Vite, mode=ssr)
-bun build                  # Client + server build (locale-scoped chunks)
-bun preview                # Preview production build locally
-bun serve                  # Cloudflare Pages dev server (wrangler)
-bun qwik-speak-extract     # Extract i18n keys → public/i18n/<lang>/
-bun lint                   # ESLint on src/**/*.ts*
-bun fmt                    # Prettier format all files
+bun dev                    # Serveur dev SSR (Vite, mode=ssr)
+bun build                  # Build client + serveur (chunks scoped locale)
+bun preview                # Prévisualisation build prod localement
+bun serve                  # Serveur dev Cloudflare Pages (wrangler)
+bun qwik-speak-extract     # Extraction clés i18n → public/i18n/<lang>/
+bun lint                   # ESLint sur src/**/*.ts*
+bun fmt                    # Formatage Prettier de tous les fichiers
 ```
 
 ## NOTES
 
-- **Env vars required**: `NVIDIA_API_KEY` (or custom base URL via `NVIDIA_BASE_URL`) for AI search.
-- **No tests configured**: Project has zero test infrastructure. Add vitest if needed.
-- **CI/CD**: None — deploy via Cloudflare Pages Git integration manually.
-- **Menu data source**: `src/data/newmenu.ts` (1038-line monolith — single source of truth for 91 dishes).
-- **Known bug**: `FoodItem/index.tsx` line 55 hardcodes `"es-CO"` locale for price formatting — should respect active locale.
+- **Variables d'env requises** : `NVIDIA_API_KEY` (ou URL base custom via `NVIDIA_BASE_URL`) pour la recherche IA.
+- **Aucun test configuré** : Le projet n'a aucune infrastructure de test. Ajouter vitest si nécessaire.
+- **CI/CD** : Aucun — déploiement via intégration Git Cloudflare Pages manuellement.
+- **Source données menu** : `src/data/newmenu.ts` (monolithe 1038 lignes — source de vérité unique pour 91 plats).
+- **Bug connu** : `FoodItem/index.tsx` ligne 55 hardcode `"es-CO"` comme locale pour le formatage prix — devrait respecter la locale active.

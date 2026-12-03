@@ -1,17 +1,20 @@
 ---
+
 skill: qwik-speak-i18n
 name: qwik-i18n
 description: >
-  Installation, configuration, extraction, routing et déploiement de l'i18n dans Qwik City.
-  Inclut les scripts d'automatisation, les bonnes pratiques et les pièges à éviter.
+Installation, configuration, extraction, routing et déploiement de l'i18n dans Qwik City.
+Inclut les scripts d'automatisation, les bonnes pratiques et les pièges à éviter.
 triggers:
-  - i18n
-  - traduction
-  - langue
-  - multilingue
-  - qwik-speak
-  - speak
-  - localize
+
+- i18n
+- traduction
+- langue
+- multilingue
+- qwik-speak
+- speak
+- localize
+
 ---
 
 ## 📦 Installation
